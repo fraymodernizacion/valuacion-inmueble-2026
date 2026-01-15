@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Valuación de Inmuebles 2026</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-decoration">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <img src="logo-municipio.png" alt="Municipalidad de Fray Mamerto Esquiú"
+                    class="logo-municipio logo-light">
+                <img src="logo-municipio-blanco.png" alt="Municipalidad de Fray Mamerto Esquiú"
+                    class="logo-municipio logo-dark">
+                <div class="logo-text">
+                    <h1>Valuación Inmueble</h1>
+                    <span class="year-badge">2026</span>
+                </div>
+            </div>
+            <p class="subtitle">Municipalidad de Fray Mamerto Esquiú</p>
+            <p class="subtitle-small">Sistema de Consulta de Tasa de Barrido, Limpieza e Higiene Urbana</p>
+            <p class="legal-text">Valuación Fiscal según RS-2026-00000548-MUNIFMESQ-INT | Ordenanza Impositiva 2026
+                ACTA-2025-00058226-MUNIFMESQ-HCD | Código Tributario 2024 ACTA-2023-00068397-MUNIFMESQ-HCD</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section glass-card">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    Buscar Inmueble
+                </h2>
+
+                <form id="searchForm" class="search-form">
+                    <div class="input-group">
+                        <label>Matrícula Catastral</label>
+                        <div class="matricula-inputs">
+                            <div class="matricula-segment">
+                                <input type="text" id="seg1" maxlength="2" placeholder="09" inputmode="numeric"
+                                    autocomplete="off">
+                                <span class="segment-label">Dpto</span>
+                            </div>
+                            <span class="separator">-</span>
+                            <div class="matricula-segment">
+                                <input type="text" id="seg2" maxlength="2" placeholder="21" inputmode="numeric"
+                                    autocomplete="off">
+                                <span class="segment-label">Zona</span>
+                            </div>
+                            <span class="separator">-</span>
+                            <div class="matricula-segment">
+                                <input type="text" id="seg3" maxlength="2" placeholder="01" inputmode="numeric"
+                                    autocomplete="off">
+                                <span class="segment-label">Sec</span>
+                            </div>
+                            <span class="separator">-</span>
+                            <div class="matricula-segment segment-large">
+                                <input type="text" id="seg4" maxlength="4" placeholder="1722" inputmode="numeric"
+                                    autocomplete="off">
+                                <span class="segment-label">Parcela</span>
+                            </div>
+                            <span class="separator">-</span>
+                            <div class="matricula-segment segment-large">
+                                <input type="text" id="seg5" maxlength="4" placeholder="PA00" autocomplete="off">
+                                <span class="segment-label">Sub</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="matricula" name="matricula">
+                        <small class="input-hint">Complete cada campo • Se une automáticamente</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="searchBtn">
+                        <span class="btn-text">Consultar Valuación</span>
+                        <span class="btn-loader">
+                            <svg class="spinner" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none"
+                                    stroke-dasharray="30 70"></circle>
+                            </svg>
+                        </span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results" class="results-section hidden">
+                <!-- Property Info -->
+                <div class="result-card glass-card property-info">
+                    <div class="card-header">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            Datos del Inmueble
+                        </h3>
+                        <span class="matricula-badge" id="matriculaResult"></span>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Propietario</span>
+                            <span class="info-value" id="propietario"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Tipo de Parcela</span>
+                            <span class="info-value" id="tipoParcela"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Superficie del Terreno</span>
+                            <span class="info-value" id="superficie"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Valuación Fiscal</span>
+                            <span class="info-value highlight" id="valuacionFiscal"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Result (ahora va primero, más prominente) -->
+                <div class="result-card glass-card final-result">
+                    <div class="final-header">
+                        <h3>Valuación Final del Inmueble</h3>
+                        <p class="final-subtitle">Tasa Trimestral</p>
+                    </div>
+                    <div class="final-amount" id="impuestoTrimestral"></div>
+
+                    <!-- Botones de acción -->
+                    <div class="action-buttons">
+                        <button class="btn-action" onclick="copiarResultado()" title="Copiar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copiar
+                        </button>
+                        <button class="btn-action btn-pdf" onclick="descargarPDF()" title="Descargar PDF">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="12" y1="18" x2="12" y2="12"></line>
+                                <polyline points="9 15 12 18 15 15"></polyline>
+                            </svg>
+                            PDF
+                        </button>
+                        <button class="btn-action btn-whatsapp" onclick="compartirWhatsApp()" title="WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                            WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="final-footer">
+                        <span class="consulta-time" id="consultaTime"></span>
+                    </div>
+                </div>
+
+                <!-- Baldio Analysis (solo si aplica) -->
+                <div class="result-card glass-card baldio-analysis hidden" id="baldioCard">
+                    <div class="card-header">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            Análisis de Baldíos
+                        </h3>
+                        <span class="recargo-badge" id="recargoBadge"></span>
+                    </div>
+
+                    <div class="baldio-info">
+                        <div class="baldio-item">
+                            <span class="baldio-label">Tipo de Persona</span>
+                            <span class="baldio-value" id="tipoPersona"></span>
+                        </div>
+                        <div class="baldio-item">
+                            <span class="baldio-label">Cantidad de Baldíos del Propietario</span>
+                            <span class="baldio-value" id="cantidadBaldios"></span>
+                        </div>
+                        <div class="baldio-item full-width">
+                            <span class="baldio-label">Motivo</span>
+                            <span class="baldio-value" id="motivoRecargo"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculation Details (colapsable, oculto por defecto) -->
+                <details class="result-card glass-card calculation-details">
+                    <summary class="details-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                            <path d="M8 6h8M8 10h8M8 14h4"></path>
+                        </svg>
+                        Ver detalle del cálculo
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+
+                    <div class="details-content">
+                        <div class="card-header">
+                            <h3>Detalle del Cálculo</h3>
+                            <span class="category-badge" id="categoriaSuperficie"></span>
+                        </div>
+
+                        <div class="calculation-steps">
+                            <div class="step">
+                                <div class="step-header">
+                                    <span class="step-number">1</span>
+                                    <span class="step-title">Tramo de Valuación</span>
+                                </div>
+                                <div class="step-content">
+                                    <div class="tramo-info" id="tramoInfo"></div>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-header">
+                                    <span class="step-number">2</span>
+                                    <span class="step-title">Fórmula Aplicada</span>
+                                </div>
+                                <div class="step-content">
+                                    <code class="formula" id="formula"></code>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-header">
+                                    <span class="step-number">3</span>
+                                    <span class="step-title">Límites del Tramo</span>
+                                </div>
+                                <div class="step-content limits-content">
+                                    <div class="limit-item">
+                                        <span class="limit-label">Mínimo</span>
+                                        <span class="limit-value" id="montoMinimo"></span>
+                                    </div>
+                                    <div class="limit-item">
+                                        <span class="limit-label">Máximo</span>
+                                        <span class="limit-value" id="montoMaximo"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-header">
+                                    <span class="step-number">4</span>
+                                    <span class="step-title">Resultado del Cálculo</span>
+                                </div>
+                                <div class="step-content">
+                                    <div class="calculation-result">
+                                        <span class="calc-label">Valuación Calculada:</span>
+                                        <span class="calc-value" id="valuacionCalculada"></span>
+                                    </div>
+                                    <div class="ajuste-info" id="ajusteInfo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- Error Section -->
+            <section id="errorSection" class="error-section glass-card hidden">
+                <div class="error-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 8v4M12 16h.01"></path>
+                    </svg>
+                </div>
+                <h3>Matrícula No Encontrada</h3>
+                <p id="errorMessage"></p>
+                <button class="btn-secondary" onclick="limpiarResultados()">
+                    Nueva Búsqueda
+                </button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Sistema de Valuación de Inmuebles © 2026</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
