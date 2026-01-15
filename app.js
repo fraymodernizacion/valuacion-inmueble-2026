@@ -728,21 +728,25 @@ function descargarPDF() {
             font-weight: 700;
         }
         .result-box {
-            background: linear-gradient(135deg, #1E40AF 0%, #059669 100%);
-            color: white;
+            background: #F8FAFC;
+            color: #1E293B;
+            border: 2px solid #1E293B;
             border-radius: 8px;
-            padding: 30px;
+            padding: 25px;
             text-align: center;
             margin: 30px 0;
         }
         .result-label {
             font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
         }
         .result-amount {
             font-size: 42px;
-            font-weight: 700;
+            font-weight: 800;
+            color: #1E40AF;
         }
         .footer {
             margin-top: 40px;
@@ -755,7 +759,6 @@ function descargarPDF() {
         .footer p { margin-bottom: 5px; }
         @media print {
             body { padding: 20px; }
-            .result-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
 </head>
